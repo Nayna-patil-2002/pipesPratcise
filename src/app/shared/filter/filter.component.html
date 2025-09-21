@@ -1,0 +1,47 @@
+
+<div class="row">
+    <div class="col-8">
+        <div class="form-group">
+        <label for="search">Search</label>
+        <input class="form-control" type="text" id="search" [(ngModel)]="searchvalue">
+        </div>
+        
+    </div>
+    <div class="col-4">
+       <div class="form-group">
+            <label for="search">SerachBy</label>
+            <select class="form-control" type="text" id="search" [(ngModel)]="searchBy">
+                <option value="name">Name</option>
+                <option value="age">Age</option>
+                <option value="role">Role</option>
+                <option value="contact">Contact</option>
+            </select>
+        </div> 
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>SR No.</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Role</th>
+            <th>Contact</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        <tr *ngFor="let cricketer of cricketerArr|filter: searchvalue: searchBy ; let i=index">
+            <td>{{i+1}}</td>
+            <td>{{cricketer.name}}</td>
+            <td>{{cricketer.age}}</td>
+            <td>{{cricketer.role}}</td>
+            <td>{{cricketer.contact}}</td>
+        </tr>
+    </tbody>
+ </table>
+</div>
+ 
+
